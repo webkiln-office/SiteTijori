@@ -1,7 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="360" viewBox="0 0 1200 360" font-family="Arial, sans-serif" text-anchor="middle">
-<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#111b4d"/><stop offset="1" stop-color="#4b32c3"/></linearGradient></defs>
-<rect width="1200" height="360" rx="28" fill="url(#g)"/>
-<text x="600" y="165" font-size="108" font-weight="800" fill="#fff">SiteTijori</text>
-<text x="600" y="232" font-size="34" fill="#ffd166">Save any public web page as one ZIP.</text>
-<text x="600" y="295" font-size="24" fill="#c9cdf5">Made by Webkiln</text>
-</svg>
