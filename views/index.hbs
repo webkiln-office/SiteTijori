@@ -1,0 +1,25 @@
+<header class="brand"><b>SiteTijori <small>Made by Webkiln</small></b><a class="coffee" href="https://buymeacoffee.com/aayanokoji" target="_blank" rel="noopener">☕ Buy me a coffee</a></header>
+<main>
+  <h1>SiteTijori</h1>
+  <p class="tag">Save any public web page and its files as one ZIP.</p>
+  <form id="form" role="search">
+    <label class="sr" for="website">Website address</label>
+    <input id="website" type="text" inputmode="url" placeholder="Enter a website address, e.g. example.com" autocomplete="off" required>
+    <button id="go">Save website</button>
+  </form>
+  <label class="opt"><input id="single" type="checkbox"> Only this page (faster)</label>
+  <div id="status" aria-live="polite">
+    <p id="message">Only download sites you have permission to copy.</p>
+    <div id="vault" class="vault"><i></i><span><b id="count">0</b> files saved</span></div>
+    <p id="log"></p>
+    <button type="button" id="cancel" class="plain" hidden>Cancel</button>
+    <a id="save" class="save" hidden>Download ZIP</a>
+  </div>
+  <section id="history" hidden><h2>Recent downloads</h2><ul id="list"></ul><p>Files are deleted after 24 hours.</p><button type="button" id="clear" class="plain">Clear list</button></section>
+  <ol class="steps">
+    <li><b>Paste</b>Enter the address of the site you want.</li>
+    <li><b>Wait</b>Pages, styles, images and scripts are collected.</li>
+    <li><b>Download</b>Scripts are also grouped in the all-scripts folder.</li>
+  </ol>
+</main>
+<footer>Made by Webkiln</footer>
