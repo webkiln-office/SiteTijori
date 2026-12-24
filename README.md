@@ -20,6 +20,12 @@
 | 📂 **Tidy scripts** | JavaScript goes to `all-scripts/`, inline scripts to `all-scripts/inline/` |
 | 📦 **One ZIP** | The whole copy in a single file |
 
+## 🛠️ How it works
+
+1. **Paste** a website address.
+2. **Wait** while the files are collected.
+3. **Download** the ZIP.
+
 ## 🚀 Quick start
 
 You need **Node.js 16+** and **wget**.
@@ -51,6 +57,6 @@ Then open **http://localhost:3000**
 
 [Buy me a coffee](https://buymeacoffee.com/aayanokoji)
 
-## 🙏 Credits
+---
 
-Made by **Webkiln**. Based on [Website-downloader](https://github.com/AhmadIbrahiim/Website-downloader) by Ahmed Ibrahim. Released under the [MIT License](LICENSE.md).
+<p align="center">Made with ❤️ by <b>Webkiln</b> · <a href="LICENSE.md">MIT License</a></p>
