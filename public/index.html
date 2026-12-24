@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SiteTijori by Webkiln</title>
+<style>
+:root{color-scheme:light dark;--bg:#eef3f1;--fg:#14302a;--accent:#0f766e}
+@media(prefers-color-scheme:dark){:root{--bg:#0f1f1b;--fg:#e2efeb;--accent:#4fd1bd}}
+body{margin:0;min-height:100vh;display:grid;place-content:center;background:var(--bg);color:var(--fg);font:16px system-ui,sans-serif}
+main{width:min(440px,calc(100vw - 48px))}h1{font-size:2.4rem;margin:0}
+input,button,a.get{box-sizing:border-box;width:100%;padding:14px;margin-top:12px;border-radius:8px;font:inherit}
+input{border:2px solid var(--accent);background:transparent;color:inherit}
+button,a.get{display:block;border:0;background:var(--accent);color:var(--bg);font-weight:700;text-align:center;text-decoration:none}
+a.get[hidden]{display:none}button:disabled{opacity:.5}footer{margin-top:32px;opacity:.7}
+</style>
+<main><h1>SiteTijori</h1><p>Website ka address daalo, site ek ZIP mein lo.</p>
+<form><input required placeholder="example.com" autocapitalize="off"><button>Download site</button></form>
+<p role="status"></p><a class="get" hidden>Save ZIP</a><footer>Made by Webkiln</footer></main>
+<script>
+const [form, input, button, status, save] = ['form','input','button','[role=status]','.get'].map(s => document.querySelector(s));
+form.onsubmit = e => {
+  e.preventDefault();
+  button.disabled = true; save.hidden = true; status.textContent = 'Starting…';
+  const events = new EventSource('/run?url=' + encodeURIComponent(input.value));
+  const done = text => { events.close(); button.disabled = false; status.textContent = text; };
+  events.onmessage = m => {
+    const d = JSON.parse(m.data);
+    if (d.error) return done(d.error);
+    status.textContent = d.count + ' files saved';
+    if (d.id) { save.href = '/zip?id=' + d.id; save.hidden = false; done(d.count + ' files ready'); }
+  };
+  events.onerror = () => done('Connection lost, try again');
+};
+</script></html>

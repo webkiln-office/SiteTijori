@@ -1,62 +1,67 @@
-<p align="center"><img src="public/banner.svg" alt="SiteTijori, made by Webkiln" width="100%"></p>
+# SiteTijori by Webkiln
 
-<p align="center">
-  <img src="https://img.shields.io/badge/Node.js-16%2B-339933?style=for-the-badge&logo=nodedotjs&logoColor=white" alt="Node.js 16+">
-  <img src="https://img.shields.io/badge/Express-4-000000?style=for-the-badge&logo=express" alt="Express 4">
-  <img src="https://img.shields.io/badge/Socket.IO-2-010101?style=for-the-badge&logo=socketdotio" alt="Socket.IO 2">
-  <img src="https://img.shields.io/badge/License-MIT-4b32c3?style=for-the-badge" alt="MIT License">
-</p>
+Enter a website address and get its pages, styles, images and scripts as one ZIP.
 
-<p align="center"><b>Enter a website address and get its pages, styles, images and scripts as one ZIP.</b></p>
+## Features
 
----
+- Live count of saved files
+- Android-safe file names, with image extensions
+- CDN assets included
+- Scripts in `all-scripts/`, inline scripts in `all-scripts/inline/`
+- No packages to install
 
-## ✨ Features
+## Requirements
 
-| | |
-|---|---|
-| 📡 **Live progress** | See the saved-file count as it downloads |
-| 🌐 **CDN assets** | Start page assets from CDNs are included |
-| 📂 **Tidy scripts** | JavaScript goes to `all-scripts/`, inline scripts to `all-scripts/inline/` |
-| 📦 **One ZIP** | The whole copy in a single file |
+Node.js 22.2 or newer.
 
-## 🛠️ How it works
+## Use on Android (Termux)
 
-1. **Paste** a website address.
-2. **Wait** while the files are collected.
-3. **Download** the ZIP.
+1. Install Node.js and git:
+   ```bash
+   pkg update && pkg install nodejs-lts git
+   node -v
+   ```
+2. Download and start:
+   ```bash
+   git clone https://github.com/webkiln-office/SiteTijori.git
+   cd SiteTijori
+   npm start
+   ```
+3. Open `http://localhost:3000` in your browser.
+4. Type a website address, tap **Download site**, then **Save ZIP**.
 
-## 🚀 Quick start
+Press `Ctrl + C` in Termux to stop.
 
-You need **Node.js 16+** and **wget**.
+## Use on a computer
 
-```bash
-git clone https://github.com/webkiln-office/SiteTijori.git
-cd SiteTijori
-npm install
-npm start
-```
+Run the same `git clone`, `cd` and `npm start` commands, then open `http://localhost:3000`.
 
-Then open **http://localhost:3000**
-
-## ⚙️ Settings
+## Settings
 
 | Variable | Default | Purpose |
 |---|---|---|
 | `PORT` | `3000` | Server port |
-| `DOWNLOAD_QUOTA` | `100m` | Download size limit |
+| `DOWNLOAD_QUOTA_MB` | `100` | Download size limit in MB |
 | `DOWNLOAD_TIMEOUT_MS` | `300000` | Time limit |
 
-## ⚠️ Limits
+Example: `PORT=8080 npm start`
 
-- Server-side code, databases and pages behind a login cannot be downloaded.
+## Problems
+
+| Message | Fix |
+|---|---|
+| Private network addresses are blocked | Use a public website address |
+| HTTP 403 or 404 | The website refused the request or the page does not exist |
+| Server busy | Three downloads are already running, wait a bit |
+| Some files missing | See `failed.txt` inside the ZIP |
+
+## Limits
+
+- Up to 30 pages and 1500 files per download.
+- Login pages, databases and server code cannot be downloaded.
+- Sites that load content with JavaScript may look different offline.
 - Only copy sites you have permission to copy.
-- Do not host this publicly without blocking private network addresses.
 
-## ☕ Support
+## Credit
 
-[Buy me a coffee](https://buymeacoffee.com/aayanokoji)
-
----
-
-<p align="center">Made with ❤️ by <b>Webkiln</b> · <a href="LICENSE.md">MIT License</a></p>
+Made by **Webkiln**. [MIT License](LICENSE.md)
